@@ -1,0 +1,21 @@
+recorte_id,label,eje,with_original_language,with_origin_country,release_year_gte,release_year_lte,with_genres,max_movies,notas
+R01,Cine coreano contemporáneo,region,ko,KR,2000,2025,,1500,ejemplo región/idioma
+R02,Cine argentino,region,es,AR,1990,2025,,1500,antes solo por idioma (es incluye muchos países); ahora también filtra por país de origen
+R03,Cine japonés,region,ja,JP,1950,2025,,1500,
+R04,Cine francés,region,fr,FR,1960,2025,,1500,
+R05,Cine indio (hindi),region,hi,IN,1990,2025,,1500,
+R06,New Hollywood 70s,epoca,en,,1967,1980,,1500,ejemplo época
+R07,Blockbusters 2010s,epoca,en,,2010,2019,,1500,
+R08,Cine mudo / temprano,epoca,,,1900,1929,,1200,puede ser ralo: verificar densidad
+R09,Década de 1990,epoca,en,,1990,1999,,1500,
+R10,Terror,genero,,,1970,2025,27,1500,ejemplo género (27=Horror)
+R11,Ciencia ficción,genero,,,1970,2025,878,1500,878=Science Fiction
+R12,Documental,genero,,,1990,2025,99,1200,99=Documentary; ojo densidad de elenco
+R13,Animación,genero,,,1990,2025,16,1500,16=Animation
+R14,Comedia romántica,genero,,,1990,2025,"10749,35",1500,10749=Romance 35=Comedy
+R15,Cine negro / thriller,genero,,,1940,2025,80,1500,80=Crime
+R16,Cine italiano clásico,mixto,it,IT,1945,1980,,1400,región+época
+R17,Cine de autor europeo 2000s,mixto,,,2000,2015,18,1400,drama europeo; refinar
+R18,Superhéroes,genero,,,2000,2025,"28,878",1400,acción+scifi como proxy
+R19,Cine latinoamericano reciente,region,es,,2010,2025,,1500,multi-país (AR/MX/CL/CO/...); sin with_origin_country único, se sigue filtrando solo por idioma
+R20,Western,genero,,,1950,2025,37,1200,37=Western; puede ser ralo
