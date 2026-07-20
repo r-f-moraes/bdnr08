@@ -57,6 +57,7 @@ Editá **`recortes.csv`**. Cada fila es un recorte (= un grupo) con sus filtros 
 | `label` | nombre legible del recorte |
 | `eje` | region / epoca / genero / mixto (solo documental, para tu referencia) |
 | `with_original_language` | código ISO 639-1 (ko, es, ja, fr…) o vacío |
+| `with_origin_country` | código ISO 3166-1 (KR, AR, JP, FR) o vacío |
 | `release_year_gte` / `release_year_lte` | rango de años |
 | `with_genres` | IDs de género TMDB (coma = AND, pipe `\|` = OR) o vacío |
 | `max_movies` | tope de películas del recorte |
