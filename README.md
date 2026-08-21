@@ -7,10 +7,7 @@ particionados en ~20 **recortes** (uno por grupo de estudiantes), con:
 - verificación de **densidad de red** de cada recorte (para que el análisis de grafos
   del Escenario B — comunidades, centralidad — dé resultados interesantes), y
 - **ratings sintéticos por perfil de carga** (para que la contención de escritura del
-  Escenario A sea medible en los datos, no solo enunciada).
-
-Los CSVs son intencionalmente planos (sin embeber nada): los estudiantes parten de ahí y
-deciden cómo modelar en documental, grafo y RDF. **Esa transformación es el ejercicio.**
+  Escenario A sea medible en los datos).
 
 ---
 
@@ -40,32 +37,23 @@ tmdb_pipeline/
 pip install requests networkx
 export TMDB_API_KEY=tu_api_key      # https://www.themoviedb.org/settings/api
 ```
-
-> **Dónde correrlo:** el paso 1 (descarga) necesita acceso de red a TMDB, así que se
-> corre en tu máquina o en Claude Code — no en el chat de Claude. Los pasos 2-4 son
-> locales y corren en cualquier lado.
-
 ---
 
-## Paso 0 — Definí la grilla de recortes
+## Paso 0 — Definíción de la grilla de recortes
 
-Editá **`recortes.csv`**. Cada fila es un recorte (= un grupo) con sus filtros de TMDB:
+En **`recortes.csv`** cada fila es un recorte del dataset con sus filtros de TMDB:
 
 | columna | qué es |
 |---|---|
 | `recorte_id` | identificador (R01, R02, …) |
 | `label` | nombre legible del recorte |
-| `eje` | region / epoca / genero / mixto (solo documental, para tu referencia) |
+| `eje` | region / epoca / genero / mixto (solo documental) |
 | `with_original_language` | código ISO 639-1 (ko, es, ja, fr…) o vacío |
 | `with_origin_country` | código ISO 3166-1 (KR, AR, JP, FR) o vacío |
 | `release_year_gte` / `release_year_lte` | rango de años |
 | `with_genres` | IDs de género TMDB (coma = AND, pipe `\|` = OR) o vacío |
 | `max_movies` | tope de películas del recorte |
 | `notas` | recordatorios (p.ej. "puede ser ralo") |
-
-Viene una grilla de ejemplo con 20 recortes mezclando ejes (región / época / género /
-mixto). Ajustala a gusto. IDs de género frecuentes: 27 Horror, 878 Sci-Fi, 18 Drama,
-35 Comedy, 80 Crime, 16 Animation, 37 Western, 99 Documentary, 10749 Romance, 28 Action.
 
 ---
 
@@ -82,7 +70,7 @@ Descarga **por recorte** (con sus filtros, ordenando por `vote_count` desc). Est
 
 Salida: un JSON por película con créditos en `data/raw/movies/<id>.json` y un índice
 `data/raw/recorte_index.csv` (qué película cayó en qué recorte). **Cachea**: si una
-película ya está bajada, no la repite — podés cortar y retomar.
+película ya está bajada, no la repite .
 
 ---
 
@@ -92,7 +80,7 @@ película ya está bajada, no la repite — podés cortar y retomar.
 python build_csvs.py --raw ../data/raw --out ../data/csv
 ```
 
-Produce 7 tablas planas en `data/csv/`:
+Produce 7 tablas en `data/csv/`:
 
 | archivo | columnas |
 |---|---|
@@ -118,7 +106,7 @@ Emite `data/recortes/<recorte_id>/` con los CSVs restringidos a ese recorte, y
 sobre el elenco principal) y una señal **PASA / REVISAR** por recorte.
 
 **Si un recorte sale REVISAR** (componente gigante o grado medio por debajo del umbral):
-ampliá su rango de años, quitá filtros de género, subí `max_movies`, o fusionalo con otro
+ampliar su rango de años, quitar filtros de género, incrementar `max_movies`, o fusionar con otro
 antes de asignarlo. Recortes típicamente ralos: documental, cine mudo, western, nichos.
 
 Umbrales calibrables al inicio del script: `MIN_LARGEST_COMP`, `MIN_AVG_DEGREE`, `TOP_BILLING`.
@@ -151,8 +139,7 @@ populares son el argumento más fuerte para separar los ratings). Parámetros po
 
 ---
 
-## Probar todo sin TMDB (opcional)
-
+## Probar todo sin TMDB 
 Para validar los pasos 2-4 sin tocar la API, generá un cache sintético con la misma forma:
 
 ```bash
@@ -173,12 +160,4 @@ perfil los tiene). A partir de ahí construyen el modelo documental (Escenario A
 grafos (Escenario B). **El perfil de carga A/B/C se comunica en la consigna** — en los datos
 solo se refleja el volumen/forma de los ratings.
 
-## Resumen de la secuencia
 
-```
-0. editar recortes.csv
-1. fetch_tmdb.py      → data/raw/         (necesita red + API key)
-2. build_csvs.py      → data/csv/
-3. make_recortes.py   → data/recortes/<id>/ + reports/densidad.csv   → revisar señales
-4. gen_ratings.py     → data/recortes/<id>/ratings.csv (por grupo, según perfil)
-```
