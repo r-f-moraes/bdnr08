@@ -48,7 +48,7 @@ def poisson(lmbda, rng):
     return max(0, int(round(rng.gauss(lmbda, math.sqrt(lmbda)))))
 
 def clip_rating(x, half_star):
-    x = max(0.5, min(5.0, x))
+    x = max(0.5, min(10.0, x))  # escala 0-10
     step = 0.5 if half_star else 1.0
     return round(round(x/step)*step, 1)
 
@@ -94,7 +94,7 @@ def main():
         for m, n in plan:
             if n == 0: continue
             mid = m["movie_id"]
-            base_mean = float(m.get("vote_average") or 6.5) / 2.0  # escala 0-10 -> 0-5
+            base_mean = float(m.get("vote_average") or 6.5)# escala 0-10 
             # centro temporal: para B, ráfaga por película (hotspot); si no, disperso
             if P["burst"]:
                 burst_center = rng.uniform(0, WINDOW_DAYS)
