@@ -82,8 +82,8 @@ def main():
                 for row in rows: w.writerow(row)
 
         dump("movies.csv",
-             ["movie_id","title","year","original_language","revenue","vote_average","vote_count","overview"],
-             [[m, movies[m]["title"], movies[m]["year"], movies[m]["original_language"],
+             ["movie_id","title","year","original_language","runtime","revenue","vote_average","vote_count","overview"],
+             [[m, movies[m]["title"], movies[m]["year"], movies[m]["original_language"],movies[m]["runtime"],
                movies[m]["revenue"], movies[m]["vote_average"], movies[m]["vote_count"], movies[m]["overview"]]
               for m in mids])
         cast_rows=[]
